@@ -1,0 +1,686 @@
+<!doctype html> 
+
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AContraBarra Centro</title>
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Plus+Jakarta+Sans:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0a;--surface:#0f0f10;--ink:#f4f6f8;--muted:#a7afb6;--line:rgba(255,255,255,.10);--accent:#ff2a2a;--accent2:#ff6a48;--radius:16px;--radius-lg:22px;--shadow:0 24px 80px rgba(0,0,0,.55);--glass:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.03))}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:Inter,"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial,sans-serif;color:var(--ink);background:radial-gradient(1100px 780px at -10% -20%,#161616 0,#16161600 60%),radial-gradient(900px 700px at 120% -10%,#1a1010 0,#1a101000 55%),var(--bg)}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+.container{width:min(1180px,92vw);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:1rem 1.1rem;border-radius:14px;border:1px solid var(--line);font-weight:800;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 32px rgba(0,0,0,.35)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#0a0a0a;border:0}
+.btn.ghost{background:rgba(255,255,255,.05)}
+.badge{font-size:.75rem;padding:.3rem .55rem;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.06);color:#cfd6de}
+.badge.red{border-color:rgba(255,42,42,.35);background:rgba(255,42,42,.12);color:#ffd7d7}
+.badge.green{border-color:rgba(57,226,189,.3);background:rgba(57,226,189,.12);color:#bff7ea}
+.badge.gold{border-color:rgba(255,200,80,.28);background:rgba(255,255,255,.12);color:#ffe8b8}
+.subtitle{color:var(--muted);margin:.6rem 0 1.2rem}
+
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:100;background:rgba(10,10,11,.82);backdrop-filter:saturate(1.05) blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:.8rem 0}
+.brand{display:flex;align-items:center;gap:.8rem}
+.site-title{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-weight:900;letter-spacing:.8px;font-size:clamp(1.1rem,3vw,1.6rem);line-height:1;background:linear-gradient(120deg,#fff 0%,#ffd267 20%,#ff6a48 40%,#ff2a2a 60%,#ffd267 80%,#fff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:220% 220%;filter:drop-shadow(0 6px 28px rgba(255,90,70,.22));animation:shine 6s linear infinite,popIn .45s ease-out both}
+.site-title span{background:linear-gradient(120deg,#ffe0b3 0%,#ffffff 50%,#ffe0b3 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes shine{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+@keyframes popIn{from{opacity:0;transform:translateY(4px) scale(.98)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.site-title{animation:none}}
+nav.primary{display:flex;gap:.4rem;align-items:center}
+nav.primary a{padding:.6rem .9rem;border-radius:10px;color:#d9dee3}
+nav.primary a:hover{background:rgba(255,42,42,.12)}
+nav.primary a.active{background:rgba(255,42,42,.18);color:#fff}
+.icon-btn{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem .7rem;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.04)}
+.burger{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.05);align-items:center;justify-content:center}
+.burger span{width:18px;height:2px;background:#e6eaf0;position:relative;display:block}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:18px;height:2px;background:#e6eaf0}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.panel{display:none;position:fixed;inset:66px 0 auto 0;background:#0f0f10;border-top:1px solid var(--line);padding:1rem 4vw}
+.panel a{display:block;padding:.95rem 0;border-bottom:1px solid var(--line)}
+.open .panel{display:block}
+
+/* banderas */
+.lang{display:flex;gap:.4rem;align-items:center;margin-left:.4rem}
+.lang .flag{width:36px;height:36px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);display:grid;place-items:center;padding:0;cursor:pointer}
+.lang .flag svg{width:24px;height:24px;border-radius:999px;display:block}
+.lang .flag.active{border-color:transparent;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+.panel .lang{margin-top:.6rem}.panel .flag{width:40px;height:40px}
+
+/* páginas */
+section.page{display:none;padding:7rem 0 3rem;border-bottom:1px solid var(--line);min-height:82vh}
+section.page.active{display:block;animation:fade .25s ease-out}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+h1,h2{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-weight:900}
+
+/* hero */
+.hero-wrap{display:grid;gap:1.3rem;grid-template-columns:1.1fr .9fr;align-items:center}
+.kicker{display:inline-flex;gap:.4rem;padding:.45rem .7rem;border:1px solid rgba(255,42,42,.35);border-radius:999px;background:rgba(255,42,42,.08);color:#ffb7b7;font-weight:800;font-size:.9rem}
+.title{margin:.5rem 0 0;font-size:clamp(2.2rem,4.6vw,3.4rem);line-height:1.04}
+.highlight{background:linear-gradient(135deg,var(--accent),#ffd267);-webkit-background-clip:text;background-clip:text;color:transparent}
+.poster{border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/3}
+.poster img{width:100%;height:100%;object-fit:cover}
+
+/* ofertas + menú */
+.deals{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:1.1rem}
+@media (max-width:980px){.deals{grid-template-columns:1fr}}
+.deal{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.deal h3{margin:.1rem 0 .35rem;font-weight:900}.deal .subtitle{margin:0;color:#c7cfd6}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:.3rem 0 .9rem}
+.tab{padding:.55rem .9rem;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.04);cursor:pointer;font-weight:700;color:#dfe5ea}
+.tab.active{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;color:#101113;font-weight:900}
+.menu-grid{display:grid;grid-template-columns:1fr auto auto;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:rgba(255,255,255,.02)}
+.menu-head,.menu-grid .menu-row>div{padding:.75rem .9rem}
+.menu-head{background:rgba(255,255,255,.04);font-weight:900;color:#dfe5ea;border-bottom:1px solid var(--line)}
+.menu-row{display:contents}
+.menu-grid .menu-row>div{border-bottom:1px solid rgba(255,255,255,.06)}
+.menu-grid .menu-row:nth-child(even)>div{background:rgba(255,255,255,.02)}
+.menu-grid .menu-row:hover>div{background:rgba(255,255,255,.04)}
+.menu-grid .menu-row>div:nth-child(2){text-align:center}
+.menu-grid .menu-row>div:last-child{font-variant-numeric:tabular-nums;text-align:right}
+.note-sm{color:var(--muted);font-size:.92rem;margin-top:.7rem}
+
+/* horario */
+.hours-wrap{max-width:660px}.hours-card{background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:1rem 1rem 0;box-shadow:var(--shadow)}
+.hours-status{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.6rem .8rem;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.04);margin:.2rem 0 1rem}
+.pill{padding:.35rem .6rem;border-radius:999px;font-weight:800;font-size:.85rem;border:1px solid transparent}
+.pill.open{background:rgba(57,226,189,.15);border-color:rgba(57,226,189,.35);color:#9ff5df}
+.pill.closed{background:rgba(255,42,42,.15);border-color:rgba(255,42,42,.35);color:#ffc8c8}
+.hours-table{display:grid;grid-template-columns:1fr auto;gap:.55rem 1rem;padding:.2rem}
+.hours-row{display:contents}.hours-day{color:#cfd6de}.hours-time{color:#e6eaee}.hours-closed{color:#ffb4b4}
+.hours-row.today .hours-day{font-weight:900;color:#fff}.hours-row.today .hours-time{font-weight:800}
+.hr-divider{height:1px;background:var(--line);margin:.6rem -1rem}.legend{color:var(--muted);font-size:.9rem;margin-top:.6rem}
+
+/* ubicación */
+.loc-wrap{max-width:1100px}
+.loc-card{display:grid;grid-template-columns:1fr 1.2fr;gap:1rem;align-items:start;background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:1rem;box-shadow:var(--shadow)}
+.loc-head{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.loc-chip{padding:.35rem .6rem;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.06);color:#cfd6de;font-size:.85rem}
+.addr{font-weight:800}
+.map-embed{border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:16/10}
+.actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.8rem}
+.actions .btn.small{padding:.65rem .8rem;border-radius:10px}
+.tip{color:var(--muted);font-size:.9rem;margin-top:.6rem}
+@media (max-width:980px){ .hero-wrap{grid-template-columns:1fr} .loc-card{grid-template-columns:1fr} .map-embed{aspect-ratio:16/12} }
+
+/* fotos */
+#fotos .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:1024px){#fotos .gallery{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){#fotos .gallery{grid-template-columns:1fr}}
+#fotos .card{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--glass);box-shadow:var(--shadow);aspect-ratio:4/3}
+#fotos .card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s ease}
+#fotos .card:hover img{transform:scale(1.03)}
+#fotos .cap{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(0,0,0,.5);color:#fff;border-radius:10px;padding:.5rem .7rem;font-weight:800;font-size:.95rem}
+
+/* email */
+.email-card{background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:1.1rem;box-shadow:var(--shadow);max-width:920px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.9rem 1rem}
+.field{display:flex;flex-direction:column;gap:.45rem}
+.field label{font-weight:800;color:#dfe5ea;font-size:.92rem}
+.input,.textarea{width:100%;padding:1rem .95rem;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink)}
+.input:focus,.textarea:focus{outline:0;border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.07)}
+.textarea{min-height:180px;resize:vertical}
+.form .span-2{grid-column:1/-1}
+.note{color:var(--muted);font-size:.92rem;margin-top:.6rem}
+.actions-row{display:flex;gap:.6rem;margin-top:.2rem;flex-wrap:wrap}
+
+/* footer */
+footer{padding:2rem 0;border-top:1px solid var(--line);color:#a8b3bd}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+
+/* WP Mark promo sobrio e i18n */
+.wpmark-promo{
+width:min(900px,94vw);
+margin:1.1rem auto 0;
+padding:1rem 1.1rem;
+border-radius:16px;
+background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));
+border:1px solid var(--line);
+color:#e7eaf0;
+text-align:center;
+box-shadow:0 8px 28px rgba(0,0,0,.28);
+}
+.wpmark-promo p{margin:0;font-weight:700;font-family:"Plus Jakarta Sans",Inter,sans-serif;color:#d3d8df}
+.wpmark-promo a{color:#c9b6ff;text-decoration:underline;font-weight:800}
+.wpmark-cta{
+display:inline-block;margin-top:.6rem;padding:.55rem .95rem;
+border:1px solid rgba(201,182,255,.55);border-radius:10px;font-weight:800;background:transparent
+}
+.wpmark-cta:hover{background:rgba(201,182,255,.08)}
+
+@media (max-width:760px){nav.primary{display:none}.burger{display:flex}} </style>
+
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="brand"><div class="site-title" aria-label="AContraBarra Centro">AContraBarra <span>Centro</span></div></div>
+    <nav class="primary">
+      <a href="#inicio" data-page="inicio" class="active" data-i18n="nav.home">Inicio</a>
+      <a href="#ofertas" data-page="ofertas" data-i18n="nav.menu">Menú</a>
+      <a href="#fotos" data-page="fotos" data-i18n="nav.photos">Fotos</a>
+      <a href="#horario" data-page="horario" data-i18n="nav.hours">Horario</a>
+      <a href="#ubicacion" data-page="ubicacion" data-i18n="nav.location">Ubicación</a>
+      <a href="#email" data-page="email" data-i18n="nav.email">Email</a>
+      <a class="icon-btn" href="https://www.instagram.com/acontrabarra_centro/" target="_blank" rel="noopener">@acontrabarra_centro</a>
+
+```
+  <div class="lang" aria-label="Language">
+    <button type="button" class="flag active" data-lang="es" aria-label="Español">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <defs><clipPath id="cEs"><circle cx="12" cy="12" r="12"/></clipPath></defs>
+        <g clip-path="url(#cEs)"><rect width="24" height="24" fill="#c60b1e"/><rect y="6" width="24" height="12" fill="#ffc400"/></g>
+      </svg>
+    </button>
+    <button type="button" class="flag" data-lang="en" aria-label="English">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <defs><clipPath id="cGb"><circle cx="12" cy="12" r="12"/></clipPath></defs>
+        <g clip-path="url(#cGb)">
+          <path fill="#012169" d="M0 0h24v24H0z"/>
+          <path fill="#fff" d="M0 0l24 24m0-24L0 24" stroke="#fff" stroke-width="6"/>
+          <path d="M0 0l24 24m0-24L0 24" stroke="#C8102E" stroke-width="4"/>
+          <path fill="#fff" d="M9.5 0h5v24h-5zM0 9.5v5h24v-5z"/>
+          <path fill="#C8102E" d="M10.5 0h3v24h-3zM0 10.5v3h24v-3z"/>
+        </g>
+      </svg>
+    </button>
+    <button type="button" class="flag" data-lang="nl" aria-label="Nederlands">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <defs><clipPath id="cNl"><circle cx="12" cy="12" r="12"/></clipPath></defs>
+        <g clip-path="url(#cNl)"><rect width="24" height="24" fill="#21468B"/><rect y="8" width="24" height="8" fill="#fff"/><rect y="0" width="24" height="8" fill="#AE1C28"/></g>
+      </svg>
+    </button>
+  </div>
+</nav>
+<button id="burger" class="burger" aria-label="Abrir menú"><span></span></button>
+```
+
+  </div>
+
+  <div id="panel" class="panel">
+    <a href="#inicio" data-page="inicio" data-i18n="nav.home">Inicio</a>
+    <a href="#ofertas" data-page="ofertas" data-i18n="nav.menu">Menú</a>
+    <a href="#fotos" data-page="fotos" data-i18n="nav.photos">Fotos</a>
+    <a href="#horario" data-page="horario" data-i18n="nav.hours">Horario</a>
+    <a href="#ubicacion" data-page="ubicacion" data-i18n="nav.location">Ubicación</a>
+    <a href="#email" data-page="email" data-i18n="nav.email">Email</a>
+    <a href="https://www.instagram.com/acontrabarra_centro/" target="_blank">Instagram</a>
+
+```
+<div class="lang" aria-label="Idioma">
+  <button type="button" class="flag" data-lang="es" aria-label="Español">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <defs><clipPath id="cEs2"><circle cx="12" cy="12" r="12"/></clipPath></defs>
+      <g clip-path="url(#cEs2)"><rect width="24" height="24" fill="#c60b1e"/><rect y="6" width="24" height="12" fill="#ffc400"/></g>
+    </svg>
+  </button>
+  <button type="button" class="flag" data-lang="en" aria-label="English">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <defs><clipPath id="cGb2"><circle cx="12" cy="12" r="12"/></clipPath></defs>
+      <g clip-path="url(#cGb2)">
+        <path fill="#012169" d="M0 0h24v24H0z"/>
+        <path fill="#fff" d="M0 0l24 24m0-24L0 24" stroke="#fff" stroke-width="6"/>
+        <path d="M0 0l24 24m0-24L0 24" stroke="#C8102E" stroke-width="4"/>
+        <path fill="#fff" d="M9.5 0h5v24h-5zM0 9.5v5h24v-5z"/>
+        <path fill="#C8102E" d="M10.5 0h3v24h-3zM0 10.5v3h24v-3z"/>
+      </g>
+    </svg>
+  </button>
+  <button type="button" class="flag" data-lang="nl" aria-label="Nederlands">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <defs><clipPath id="cNl2"><circle cx="12" cy="12" r="12"/></clipPath></defs>
+      <g clip-path="url(#cNl2)"><rect width="24" height="24" fill="#21468B"/><rect y="8" width="24" height="8" fill="#fff"/><rect y="0" width="24" height="8" fill="#AE1C28"/></g>
+      </svg>
+  </button>
+</div>
+```
+
+  </div>
+</header>
+
+<main>
+
+<section id="inicio" class="page active">
+  <div class="container hero-wrap">
+    <div>
+      <span class="kicker" data-i18n="hero.kicker">Tapería · Vermú · Servicio</span>
+      <h1 class="title" data-i18n-html="hero.title">Tapeo honesto. <span class="highlight">Barra viva.</span> Barrio unido.</h1>
+      <p class="subtitle" data-i18n="hero.subtitle">Tapería de barrio con producto cuidado y trato formal.</p>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+        <a class="btn primary" data-page="ofertas" href="#ofertas" data-i18n="btn.menu">Ver carta</a>
+        <a class="btn ghost" data-page="ubicacion" href="#ubicacion" data-i18n="btn.directions">Cómo llegar</a>
+      </div>
+    </div>
+    <div class="poster"><img src="ft3.jpg" alt="Fachada AContraBarra"></div>
+  </div>
+</section>
+
+<section id="ofertas" class="page">
+  <div class="container">
+    <h2 data-i18n="menu.title">Menú</h2>
+    <p class="subtitle" data-i18n="menu.subtitle">Tapería belga con guiños holandeses. Porciones para compartir.</p>
+
+```
+<div class="menu">
+  <div class="tabs" id="menuTabs">
+    <button class="tab active" data-tab="tostadas" data-i18n="tabs.tostadas">Tostadas</button>
+    <button class="tab" data-tab="bocadillos" data-i18n="tabs.bocadillos">Bocadillos</button>
+    <button class="tab" data-tab="croques" data-i18n="tabs.croques">Croques</button>
+    <button class="tab" data-tab="tapas" data-i18n="tabs.tapas">Tapas AContrabarra</button>
+    <button class="tab" data-tab="croquetas" data-i18n="tabs.croquetas">Croquetas</button>
+    <button class="tab" data-tab="ensaladas" data-i18n="tabs.ensaladas">Ensaladas</button>
+    <button class="tab" data-tab="hamburguesas" data-i18n="tabs.hamburguesas">Hamburguesas</button>
+    <button class="tab" data-tab="crepes-salados" data-i18n="tabs.crepesS">Crêpes salados</button>
+    <button class="tab" data-tab="crepes-dulces" data-i18n="tabs.crepesD">Crêpes dulces</button>
+    <button class="tab" data-tab="postres" data-i18n="tabs.postres">Postres</button>
+  </div>
+
+  <!-- Tostadas -->
+  <div class="menu-grid" data-panel="tostadas">
+    <div class="menu-head" data-i18n="table.breakfast">Desayunos</div><div class="menu-head" data-i18n="table.tag">Etiqueta</div><div class="menu-head">€</div>
+    <div class="menu-row"><div data-i18n="tostadas.1">1. Café + Tostada</div><div><span class="badge" data-i18n="tag.breakfast">desayuno</span></div><div>2,50</div></div>
+    <div class="menu-row"><div data-i18n="tostadas.2">2. Café + Tostada + Zumo Natural</div><div><span class="badge gold" data-i18n="tag.combo">combo</span></div><div>3,50</div></div>
+    <div class="menu-row"><div data-i18n="tostadas.3">Extras: Serrano, Atún, Aguacate…</div><div><span class="badge green" data-i18n="tag.extra">extra</span></div><div>+0,50</div></div>
+  </div>
+
+  <!-- Bocadillos -->
+  <div class="menu-grid" data-panel="bocadillos" style="display:none">
+    <div class="menu-head" data-i18n="table.sand">Bocadillo</div><div class="menu-head" data-i18n="table.tag">Etiqueta</div><div class="menu-head">€</div>
+    <div class="menu-row"><div data-i18n="boc.1">Club (Pollo o Lomo)</div><div><span class="badge" data-i18n="tag.classic">clásico</span></div><div>6,00</div></div>
+    <div class="menu-row"><div data-i18n="boc.2">Filet</div><div><span class="badge" data-i18n="tag.classic">clásico</span></div><div>6,00</div></div>
+    <div class="menu-row"><div data-i18n="boc.3">Serrano</div><div><span class="badge" data-i18n="tag.classic">clásico</span></div><div>6,00</div></div>
+    <div class="menu-row"><div data-i18n="boc.4">Serranito</div><div><span class="badge gold" data-i18n="tag.special">especial</span></div><div>7,50</div></div>
+    <div class="menu-row"><div data-i18n="boc.5">Tortilla Francesa</div><div><span class="badge" data-i18n="tag.hot">caliente</span></div><div>5,50</div></div>
+    <div class="menu-row"><div data-i18n="boc.6">Atún</div><div><span class="badge" data-i18n="tag.cold">frío</span></div><div>6,00</div></div>
+    <div class="menu-row"><div data-i18n="boc.7">Lomo</div><div><span class="badge" data-i18n="tag.classic">clásico</span></div><div>6,00</div></div>
+    <div class="menu-row"><div data-i18n="boc.8">Vegetal</div><div><span class="badge green" data-i18n="tag.veg">veg</span></div><div>6,50</div></div>
+  </div>
+
+  <!-- Croques -->
+  <div class="menu-grid" data-panel="croques" style="display:none">
+    <div class="menu-head" data-i18n="table.croque">Croque</div><div class="menu-head" data-i18n="table.tag">Etiqueta</div><div class="menu-head">€</div>
+    <div class="menu-row"><div data-i18n="croq.1">Croque Monsieur</div><div><span class="badge" data-i18n="tag.cheese">queso</span></div><div>7,50</div></div>
+    <div class="menu-row"><div data-i18n="croq.2">Croque Madame</div><div><span class="badge gold" data-i18n="tag.special">especial</span></div><div>8,50</div></div>
+    <div class="menu-row"><div data-i18n="croq.3">Croque de Pollo</div><div><span class="badge" data-i18n="tag.chicken">pollo</span></div><div>8,00</div></div>
+  </div>
+
+  <!-- Tapas AContrabarra -->
+  <div class="menu-grid" data-panel="tapas" style="display:none">
+    <div class="menu-head" data-i18n="table.tapa">Tapa / Ración</div><div class="menu-head" data-i18n="table.tag">Etiqueta</div><div class="menu-head">€</div>
+    <div class="menu-row"><div data-i18n="tapas.1">Bravas AContrabarra</div><div><span class="badge" data-i18n="tag.trad">tradición</span></div><div>4,50</div></div>
+    <div class="menu-row"><div data-i18n="tapas.2">Calamares a la andaluza</div><div><span class="badge" data-i18n="tag.hot">caliente</span></div><div>8,90</div></div>
+    <div class="menu-row"><div data-i18n="tapas.3">Ensaladilla rusa</div><div><span class="badge" data-i18n="tag.cold">frío</span></div><div>4,90</div></div>
+    <div class="menu-row"><div data-i18n="tapas.4">Guiso del día</div><div><span class="badge" data-i18n="tag.stew">guiso</span></div><div>7,50</div></div>
+    <div class="menu-row"><div data-i18n="tapas.5">Tabla de quesos</div><div><span class="badge" data-i18n="tag.cheese">queso</span></div><div>9,50</div></div>
+  </div>
+
+  <!-- Croquetas -->
+  <div class="menu-grid" data-panel="croquetas" style="display:none">
+    <div class="menu-head" data-i18n="table.croquette">Croqueta</div><div class="menu-head" data-i18n="table.tag">Etiqueta</div><div class="menu-head">€</div>
+    <div class="menu-row"><div data-i18n="croquetas.1">Jamón ibérico (unidad)</div><div><span class="badge" data-i18n="tag.classic">clásico</span></div><div>1,80</div></div>
+    <div class="menu-row"><div data-i18n="croquetas.2">Pollo asado (unidad)</div><div><span class="badge" data-i18n="tag.chicken">pollo</span></div><div>1,80</div></div>
+    <div class="menu-row"><div data-i18n="croquetas.3">Setas y trufa (unidad)</div><div><span class="badge green" data-i18n="tag.veg">veg</span></div><div>2,00</div></div>
+    <div class="menu-row"><div data-i18n="croquetas.4">Surtido 6 uds</div><div><span class="badge gold" data-i18n="tag.combo">combo</span></div><div>9,90</div></div>
+  </div>
+
+  <!-- Ensaladas -->
+  <div class="menu-grid" data-panel="ensaladas" style="display:none">
+    <div class="menu-head" data-i18n="table.salad">Ensalada</div><div class="menu-head" data-i18n="table.tag">Etiqueta</div><div class="menu-head">€</div>
+    <div class="menu-row"><div data-i18n="salads.1">Mixta</div><div><span class="badge green" data-i18n="tag.veg">veg</span></div><div>6,50</div></div>
+    <div class="menu-row"><div data-i18n="salads.2">César</div><div><span class="badge" data-i18n="tag.chicken">pollo</span></div><div>7,50</div></div>
+    <div class="menu-row"><div data-i18n="salads.3">Queso de cabra</div><div><span class="badge" data-i18n="tag.cheese">queso</span></div><div>7,90</div></div>
+  </div>
+
+  <!-- Hamburguesas -->
+  <div class="menu-grid" data-panel="hamburguesas" style="display:none">
+    <div class="menu-head" data-i18n="table.burger">Hamburguesa</div><div class="menu-head" data-i18n="table.tag">Etiqueta</div><div class="menu-head">€</div>
+    <div class="menu-row"><div data-i18n="ham.1">Con Queso</div><div><span class="badge" data-i18n="tag.classic">clásico</span></div><div>7,50</div></div>
+    <div class="menu-row"><div data-i18n="ham.2">Completa</div><div><span class="badge gold" data-i18n="tag.full">completa</span></div><div>8,90</div></div>
+    <div class="menu-row"><div data-i18n="ham.3">AContrabarra</div><div><span class="badge" data-i18n="tag.special">especial</span></div><div>9,90</div></div>
+  </div>
+
+  <!-- Crêpes salados -->
+  <div class="menu-grid" data-panel="crepes-salados" style="display:none">
+    <div class="menu-head" data-i18n="table.crepeS">Crêpe salado</div><div class="menu-head" data-i18n="table.tag">Etiqueta</div><div class="menu-head">€</div>
+    <div class="menu-row"><div data-i18n="crepesS.1">Jamón y queso</div><div><span class="badge" data-i18n="tag.cheese">queso</span></div><div>6,50</div></div>
+    <div class="menu-row"><div data-i18n="crepesS.2">Pollo y champiñón</div><div><span class="badge" data-i18n="tag.chicken">pollo</span></div><div>7,20</div></div>
+    <div class="menu-row"><div data-i18n="crepesS.3">Verduras a la plancha</div><div><span class="badge green" data-i18n="tag.veg">veg</span></div><div>6,90</div></div>
+  </div>
+
+  <!-- Crêpes dulces -->
+  <div class="menu-grid" data-panel="crepes-dulces" style="display:none">
+    <div class="menu-head" data-i18n="table.crepeD">Crêpe dulce</div><div class="menu-head" data-i18n="table.tag">Etiqueta</div><div class="menu-head">€</div>
+    <div class="menu-row"><div data-i18n="crepesD.1">Azúcar y canela</div><div><span class="badge" data-i18n="tag.sweet">dulce</span></div><div>4,50</div></div>
+    <div class="menu-row"><div data-i18n="crepesD.2">Chocolate</div><div><span class="badge" data-i18n="tag.sweet">dulce</span></div><div>5,00</div></div>
+    <div class="menu-row"><div data-i18n="crepesD.3">Plátano y caramelo</div><div><span class="badge" data-i18n="tag.sweet">dulce</span></div><div>5,50</div></div>
+  </div>
+
+  <!-- Postres: incluye Tarta de queso por trozo -->
+  <div class="menu-grid" data-panel="postres" style="display:none">
+    <div class="menu-head" data-i18n="table.crepeD">Dulce</div><div class="menu-head" data-i18n="table.tag">Etiqueta</div><div class="menu-head">€</div>
+    <div class="menu-row"><div data-i18n="dessert.cheesecake">Tarta de queso (precio por trozo)</div><div><span class="badge" data-i18n="tag.sweet">dulce</span></div><div>3,50</div></div>
+    <div class="menu-row"><div data-i18n="dessert.brownie">Brownie con helado</div><div><span class="badge" data-i18n="tag.sweet">dulce</span></div><div>4,90</div></div>
+    <div class="menu-row"><div data-i18n="dessert.icecream">Helado artesano</div><div><span class="badge" data-i18n="tag.sweet">dulce</span></div><div>3,20</div></div>
+  </div>
+
+  <p class="note-sm" data-i18n="menu.note">Alérgenos en barra. Precios en euros.</p>
+</div>
+
+<div class="row" style="margin-top:1rem;display:flex;gap:.6rem;flex-wrap:wrap">
+  <a class="btn primary" data-page="ubicacion" href="#ubicacion" data-i18n="btn.directions">Cómo llegar</a>
+  <a class="btn ghost" data-page="email" href="#email" data-i18n="btn.email">Escribir email</a>
+</div>
+```
+
+  </div>
+</section>
+
+<section id="fotos" class="page">
+  <div class="container">
+    <h2 data-i18n="photos.title">Galería</h2>
+    <div class="gallery">
+      <figure class="card"><img src="ft1.jpg" alt="Bollería recién hecha"><figcaption class="cap" data-i18n="photos.c1">Bollería recién hecha</figcaption></figure>
+      <figure class="card"><img src="ft2.jpg" alt="Tapas del día"><figcaption class="cap" data-i18n="photos.c2">Tapas del día</figcaption></figure>
+      <figure class="card"><img src="ft3.jpg" alt="Fachada"><figcaption class="cap" data-i18n="photos.c3">Fachada</figcaption></figure>
+      <figure class="card"><img src="ft4.jpg" alt="Fútbol en terraza"><figcaption class="cap" data-i18n="photos.c4">Fútbol en terraza</figcaption></figure>
+      <figure class="card"><img src="ft5.jpg" alt="Hamburguesa y patatas"><figcaption class="cap" data-i18n="photos.c5">Hamburguesa & patatas</figcaption></figure>
+    </div>
+  </div>
+  <div id="fotos-lightbox" aria-hidden="true"><img alt=""><button type="button" aria-label="Cerrar" data-i18n="btn.close">Cerrar</button></div>
+</section>
+
+<section id="horario" class="page">
+  <div class="container hours-wrap">
+    <h2 data-i18n="hours.title">Horario</h2>
+    <p class="subtitle" data-i18n="hours.subtitle">Jueves cerrado. Resto de días de 07:00 a 23:00.</p>
+    <div class="hours-card">
+      <div class="hours-status"><span data-i18n="hours.status">Estado</span><span id="statusPill" class="pill closed" data-i18n="hours.closedNow">Cerrado ahora</span></div>
+      <div class="hours-table" id="hoursTable"></div>
+      <div class="hr-divider"></div>
+      <p class="legend" data-i18n="hours.legend">Puede variar en festivos. Servicio continuo.</p>
+    </div>
+  </div>
+</section>
+
+<section id="ubicacion" class="page">
+  <div class="container loc-wrap">
+    <h2 data-i18n="loc.title">Estamos aquí</h2>
+    <div class="loc-card">
+      <div>
+        <div class="loc-head">
+          <span class="addr">Calle del Capitán Cortés</span>
+          <span class="loc-chip" data-i18n="loc.center">Centro</span><span class="loc-chip" data-i18n="loc.taperia">Tapería</span><span class="loc-chip">Benidorm</span>
+        </div>
+        <p class="subtitle" style="margin-top:.6rem" data-i18n="loc.desc">Frente a Guardia Civil de Benidorm. A 5&nbsp;min del TRAM y del Estadio Guillermo Amor.</p>
+        <div class="actions">
+          <a id="openMaps" class="btn primary small" target="_blank" rel="noopener" data-i18n="loc.openMaps">Abrir en Google Maps</a>
+          <a id="routeDrive" class="btn ghost small" target="_blank" rel="noopener" data-i18n="loc.drive">Ruta en coche</a>
+          <a id="routeWalk" class="btn ghost small" target="_blank" rel="noopener" data-i18n="loc.walk">Ruta a pie</a>
+          <button id="copyAddr" class="btn ghost small" type="button" data-i18n="loc.copy">Copiar dirección</button>
+          <button id="shareLoc" class="btn ghost small" type="button" data-i18n="loc.share">Compartir</button>
+          <a class="btn ghost small" href="https://www.instagram.com/acontrabarra_centro/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+        <p class="tip" data-i18n="loc.tip">Consejo: aparcamiento en calles adyacentes. Mejor antes de las 20:00.</p>
+      </div>
+      <div class="map-embed">
+        <iframe title="Mapa AContraBarra Centro"
+          src="https://www.google.com/maps?output=embed&q=AContraBarra%20Centro%20Benidorm"
+          width="100%" height="100%" style="border:0" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="email" class="page">
+  <div class="container">
+    <h2 data-i18n="mail.title">Contacto por email</h2>
+    <p class="subtitle" data-i18n="mail.subtitle">Escríbenos. Respuesta formal en pocas horas.</p>
+    <div id="emailMenu" style="display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.8rem">
+      <span class="badge active" data-subject="Consulta general" data-i18n="mail.cat.general">General</span>
+      <span class="badge" data-subject="Evento privado" data-i18n="mail.cat.events">Eventos</span>
+      <span class="badge" data-subject="Proveedores" data-i18n="mail.cat.suppliers">Proveedores</span>
+      <span class="badge" data-subject="Empleo" data-i18n="mail.cat.jobs">Empleo</span>
+      <span class="badge" data-subject="Sugerencias" data-i18n="mail.cat.suggest">Sugerencias</span>
+    </div>
+    <form action="https://formspree.io/f/mjkanwbb" method="POST" id="emailForm" class="email-card">
+      <div class="form">
+        <div class="field"><label for="f-nombre" data-i18n="mail.ph.name">Nombre</label><input id="f-nombre" class="input" name="nombre" placeholder="Nombre" data-ph="mail.ph.name" required></div>
+        <div class="field"><label for="f-email" data-i18n="mail.ph.email">Tu correo</label><input id="f-email" class="input" type="email" name="email" placeholder="Tu correo" data-ph="mail.ph.email" required></div>
+        <div class="field"><label for="asunto" data-i18n="mail.ph.subject">Asunto</label><input id="asunto" class="input" name="asunto" placeholder="Asunto" data-ph="mail.ph.subject" required></div>
+        <div class="field span-2"><label for="f-msg" data-i18n="mail.ph.message">Mensaje</label><textarea id="f-msg" class="textarea" name="message" placeholder="Mensaje" data-ph="mail.ph.message" required></textarea></div>
+      </div>
+      <div class="actions-row">
+        <button type="submit" class="btn primary" data-i18n="btn.send">Enviar</button>
+        <a class="btn ghost" href="https://www.instagram.com/acontrabarra_centro/" target="_blank" rel="noopener" data-i18n="btn.openIg">Abrir Instagram</a>
+      </div>
+      <p class="note" data-i18n-html="mail.note">Envío gestionado por <b>Formspree</b>. Destino: <b>acontrabarra@gmail.com</b>.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container foot">
+    <small>© <span id="year"></span> <span data-i18n="foot.brand">Acontrabarra — Tapería de barrio</span></small>
+    <span class="badge"><a href="#email" data-page="email">acontrabarra@gmail.com</a></span>
+    <a class="icon-btn" href="https://www.instagram.com/acontrabarra_centro/" target="_blank" rel="noopener">@acontrabarra_centro</a>
+  </div>
+
+  <div class="wpmark-promo">
+    <p data-i18n-html="wpmark.text">Desarrollado por <a href="https://markestein.es" target="_blank" rel="noopener">WP Mark</a> — Diseño web profesional y reprogramaciones personalizadas.</p>
+    <a href="https://markestein.es" target="_blank" rel="noopener" class="wpmark-cta" data-i18n="wpmark.cta">
+      Visitar markestein.es
+    </a>
+  </div>
+</footer>
+
+<script>
+const $=s=>document.querySelector(s);const $$=s=>document.querySelectorAll(s);
+document.getElementById('year').textContent=new Date().getFullYear();
+
+/* móvil */
+const burger=$('#burger'),panel=$('#panel');
+burger?.addEventListener('click',()=>{const open=document.body.classList.toggle('open');burger.setAttribute('aria-expanded',String(open));});
+
+/* SPA */
+const links=$$('[data-page]');const pages=$$('section.page');
+function showPage(id){pages.forEach(p=>p.classList.toggle('active',p.id===id));$$('nav.primary a').forEach(a=>a.classList.toggle('active',a.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});document.body.classList.remove('open');history.replaceState(null,"","#"+id);}
+links.forEach(el=>el.addEventListener('click',e=>{const id=el.dataset.page;if(id){e.preventDefault();showPage(id);}}));
+const initial=location.hash?.replace('#','');if(initial&&document.getElementById(initial))showPage(initial);
+addEventListener('hashchange',()=>{const h=location.hash.replace('#','');if(h&&document.getElementById(h))showPage(h);});
+
+/* Tabs menú */
+(()=>{const tabs=$$('#menuTabs .tab');const panels=$$('.menu [data-panel]');if(!tabs.length)return;
+tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>x.classList.remove('active'));t.classList.add('active');panels.forEach(p=>p.style.display=p.dataset.panel===t.dataset.tab?'grid':'none');}));})();
+
+/* Horario */
+let schedule=[
+ {d:0,key:"sun",open:"07:00",close:"23:00",closed:false},
+ {d:1,key:"mon",open:"07:00",close:"23:00",closed:false},
+ {d:2,key:"tue",open:"07:00",close:"23:00",closed:false},
+ {d:3,key:"wed",open:"07:00",close:"23:00",closed:false},
+ {d:4,key:"thu",open:"",close:"",closed:true},
+ {d:5,key:"fri",open:"07:00",close:"23:00",closed:false},
+ {d:6,key:"sat",open:"07:00",close:"23:00",closed:false}
+];
+
+/* I18N */
+const I18N={
+ es:{
+  'nav.home':'Inicio','nav.menu':'Menú','nav.photos':'Fotos','nav.hours':'Horario','nav.location':'Ubicación','nav.email':'Email',
+  'hero.kicker':'Tapería · Vermú · Servicio','hero.title':'Tapeo honesto. <span class="highlight">Barra viva.</span> Barrio unido.','hero.subtitle':'Tapería de barrio con producto cuidado y trato formal.',
+  'btn.menu':'Ver carta','btn.directions':'Cómo llegar','btn.email':'Escribir email','btn.send':'Enviar','btn.openIg':'Abrir Instagram','btn.close':'Cerrar',
+  'menu.title':'Menú','menu.subtitle':'Tapería belga con guiños holandeses. Porciones para compartir.','menu.note':'Alérgenos en barra. Precios en euros.',
+  'tabs.tostadas':'Tostadas','tabs.bocadillos':'Bocadillos','tabs.croques':'Croques','tabs.tapas':'Tapas AContrabarra','tabs.croquetas':'Croquetas','tabs.ensaladas':'Ensaladas','tabs.hamburguesas':'Hamburguesas','tabs.crepesS':'Crêpes salados','tabs.crepesD':'Crêpes dulces','tabs.postres':'Postres',
+  'table.breakfast':'Desayunos','table.sand':'Bocadillo','table.croque':'Croque','table.tapa':'Tapa / Ración','table.croquette':'Croqueta','table.salad':'Ensalada','table.burger':'Hamburguesa','table.crepeS':'Crêpe salado','table.crepeD':'Crêpe dulce','table.tag':'Etiqueta',
+  'tag.breakfast':'desayuno','tag.combo':'combo','tag.extra':'extra','tag.classic':'clásico','tag.special':'especial','tag.hot':'caliente','tag.cold':'frío','tag.stew':'guiso','tag.trad':'tradición','tag.veg':'veg','tag.withSides':'con guarnición y pan','tag.chicken':'pollo','tag.cheese':'queso','tag.addons':'añadidos','tag.sweet':'dulce','tag.full':'completa',
+  'photos.title':'Galería','photos.c1':'Bollería recién hecha','photos.c2':'Tapas del día','photos.c3':'Fachada','photos.c4':'Fútbol en terraza','photos.c5':'Hamburguesa & patatas',
+  'hours.title':'Horario','hours.subtitle':'Jueves cerrado. Resto de días 07:00–23:00.','hours.status':'Estado','hours.legend':'Puede variar en festivos. Servicio continuo.','hours.openNow':'Abierto ahora','hours.closedNow':'Cerrado ahora','hours.closed':'Cerrado',
+  'dow.sun':'domingo','dow.mon':'lunes','dow.tue':'martes','dow.wed':'miércoles','dow.thu':'jueves','dow.fri':'viernes','dow.sat':'sábado',
+  'loc.title':'Estamos aquí','loc.center':'Centro','loc.taperia':'Tapería','loc.desc':'Frente a Guardia Civil de Benidorm. A 5 min del TRAM y del Estadio Guillermo Amor.','loc.openMaps':'Abrir en Google Maps','loc.drive':'Ruta en coche','loc.walk':'Ruta a pie','loc.copy':'Copiar dirección','loc.share':'Compartir','loc.tip':'Consejo: aparcamiento en calles adyacentes. Mejor antes de las 20:00.',
+  'mail.title':'Contacto por email','mail.subtitle':'Escríbenos. Respuesta formal en pocas horas.','mail.cat.general':'General','mail.cat.events':'Eventos','mail.cat.suppliers':'Proveedores','mail.cat.jobs':'Empleo','mail.cat.suggest':'Sugerencias',
+  'mail.ph.name':'Nombre','mail.ph.email':'Tu correo','mail.ph.subject':'Asunto','mail.ph.message':'Mensaje',
+  'mail.note':'Envío gestionado por <b>Formspree</b>. Destino: <b>acontrabarra@gmail.com</b>.',
+  'foot.brand':'Acontrabarra — Tapería de barrio',
+  /* Items */
+  'tostadas.1':'1. Café + Tostada','tostadas.2':'2. Café + Tostada + Zumo Natural','tostadas.3':'Extras: Serrano, Atún, Aguacate…',
+  'boc.1':'Club (Pollo o Lomo)','boc.2':'Filet','boc.3':'Serrano','boc.4':'Serranito','boc.5':'Tortilla Francesa','boc.6':'Atún','boc.7':'Lomo','boc.8':'Vegetal',
+  'croq.1':'Croque Monsieur','croq.2':'Croque Madame','croq.3':'Croque de Pollo',
+  'tapas.1':'Bravas AContrabarra','tapas.2':'Calamares a la andaluza','tapas.3':'Ensaladilla rusa','tapas.4':'Guiso del día','tapas.5':'Tabla de quesos',
+  'croquetas.1':'Jamón ibérico (unidad)','croquetas.2':'Pollo asado (unidad)','croquetas.3':'Setas y trufa (unidad)','croquetas.4':'Surtido 6 uds',
+  'salads.1':'Mixta','salads.2':'César','salads.3':'Queso de cabra',
+  'ham.1':'Con Queso','ham.2':'Completa','ham.3':'AContrabarra',
+  'crepesS.1':'Jamón y queso','crepesS.2':'Pollo y champiñón','crepesS.3':'Verduras a la plancha',
+  'crepesD.1':'Azúcar y canela','crepesD.2':'Chocolate','crepesD.3':'Plátano y caramelo',
+  'dessert.cheesecake':'Tarta de queso (precio por trozo)','dessert.brownie':'Brownie con helado','dessert.icecream':'Helado artesano',
+  /* WP Mark promo */
+  'wpmark.text':'Desarrollado por <a href="https://markestein.es" target="_blank" rel="noopener">WP Mark</a> — Diseño web profesional y reprogramaciones personalizadas.',
+  'wpmark.cta':'Visitar markestein.es'
+ },
+ en:{
+  'nav.home':'Home','nav.menu':'Menu','nav.photos':'Photos','nav.hours':'Hours','nav.location':'Location','nav.email':'Email',
+  'hero.kicker':'Tapas · Vermouth · Service','hero.title':'Honest tapas. <span class="highlight">A live bar.</span> A united neighbourhood.','hero.subtitle':'Neighbourhood tapas bar with quality produce and formal service.',
+  'btn.menu':'View menu','btn.directions':'Directions','btn.email':'Write email','btn.send':'Send','btn.openIg':'Open Instagram','btn.close':'Close',
+  'menu.title':'Menu','menu.subtitle':'Belgian tapas with Dutch touches. Shareable portions.','menu.note':'Allergens at the bar. Prices in euros.',
+  'tabs.tostadas':'Toasts','tabs.bocadillos':'Sandwiches','tabs.croques':'Croques','tabs.tapas':'AContrabarra tapas','tabs.croquetas':'Croquettes','tabs.ensaladas':'Salads','tabs.hamburguesas':'Burgers','tabs.crepesS':'Savory crêpes','tabs.crepesD':'Sweet crêpes','tabs.postres':'Desserts',
+  'table.breakfast':'Breakfast','table.sand':'Sandwich','table.croque':'Croque','table.tapa':'Tapa / Share','table.croquette':'Croquette','table.salad':'Salad','table.burger':'Burger','table.crepeS':'Savory crêpe','table.crepeD':'Sweet crêpe','table.tag':'Tag',
+  'tag.breakfast':'breakfast','tag.combo':'combo','tag.extra':'extra','tag.classic':'classic','tag.special':'special','tag.hot':'hot','tag.cold':'cold','tag.stew':'stew','tag.trad':'tradition','tag.veg':'veg','tag.withSides':'with sides + bread','tag.chicken':'chicken','tag.cheese':'cheese','tag.addons':'add-ons','tag.sweet':'sweet','tag.full':'full',
+  'photos.title':'Gallery','photos.c1':'Fresh pastries','photos.c2':'Daily tapas','photos.c3':'Façade','photos.c4':'Football on the terrace','photos.c5':'Burger & fries',
+  'hours.title':'Opening hours','hours.subtitle':'Closed on Thursday. Other days 07:00–23:00.','hours.status':'Status','hours.legend':'May vary on holidays. Continuous service.','hours.openNow':'Open now','hours.closedNow':'Closed now','hours.closed':'Closed',
+  'dow.sun':'Sunday','dow.mon':'Monday','dow.tue':'Tuesday','dow.wed':'Wednesday','dow.thu':'Thursday','dow.fri':'Friday','dow.sat':'Saturday',
+  'loc.title':'We are here','loc.center':'Centre','loc.taperia':'Tapas bar','loc.desc':'Opposite Benidorm Guardia Civil. 5 min from TRAM and Guillermo Amor Stadium.','loc.openMaps':'Open in Google Maps','loc.drive':'Drive route','loc.walk':'Walk route','loc.copy':'Copy address','loc.share':'Share','loc.tip':'Tip: park in adjacent streets. Better before 20:00.',
+  'mail.title':'Email contact','mail.subtitle':'Write to us. Formal reply within hours.','mail.cat.general':'General','mail.cat.events':'Events','mail.cat.suppliers':'Suppliers','mail.cat.jobs':'Jobs','mail.cat.suggest':'Suggestions',
+  'mail.ph.name':'Name','mail.ph.email':'Your email','mail.ph.subject':'Subject','mail.ph.message':'Message',
+  'mail.note':'Delivery by <b>Formspree</b>. Recipient: <b>acontrabarra@gmail.com</b>.',
+  'foot.brand':'Acontrabarra — Neighbourhood tapas bar',
+  /* Items */
+  'tostadas.1':'1. Coffee + Toast','tostadas.2':'2. Coffee + Toast + Fresh juice','tostadas.3':'Extras: Serrano ham, Tuna, Avocado…',
+  'boc.1':'Club (Chicken or Loin)','boc.2':'Filet','boc.3':'Serrano ham','boc.4':'Serranito','boc.5':'French omelette','boc.6':'Tuna','boc.7':'Pork loin','boc.8':'Veggie',
+  'croq.1':'Croque Monsieur','croq.2':'Croque Madame','croq.3':'Chicken croque',
+  'tapas.1':'AContrabarra bravas','tapas.2':'Andalusian-style squid','tapas.3':'Russian salad','tapas.4':'Stew of the day','tapas.5':'Cheese board',
+  'croquetas.1':'Iberian ham croquette (pc)','croquetas.2':'Roast chicken croquette (pc)','croquetas.3':'Mushroom & truffle croquette (pc)','croquetas.4':'Assorted 6 pcs',
+  'salads.1':'Mixed','salads.2':'Caesar','salads.3':'Goat cheese',
+  'ham.1':'Cheeseburger','ham.2':'Full burger','ham.3':'AContrabarra burger',
+  'crepesS.1':'Ham & cheese','crepesS.2':'Chicken & mushroom','crepesS.3':'Grilled veggies',
+  'crepesD.1':'Sugar & cinnamon','crepesD.2':'Chocolate','crepesD.3':'Banana & caramel',
+  'dessert.cheesecake':'Cheesecake (price per slice)','dessert.brownie':'Brownie with ice cream','dessert.icecream':'Artisan ice cream',
+  /* WP Mark promo */
+  'wpmark.text':'Built by <a href="https://markestein.es" target="_blank" rel="noopener">WP Mark</a> — Professional web design and custom reprogramming.',
+  'wpmark.cta':'Visit markestein.es'
+ },
+ nl:{
+  'nav.home':'Start','nav.menu':'Menukaart','nav.photos':'Foto’s','nav.hours':'Openingstijden','nav.location':'Locatie','nav.email':'E-mail',
+  'hero.kicker':'Tapas · Vermout · Service','hero.title':'Eerlijke tapas. <span class="highlight">Levende bar.</span> Verenigde buurt.','hero.subtitle':'Wijkbar met kwaliteitsproduct en formele service.',
+  'btn.menu':'Kaart bekijken','btn.directions':'Route','btn.email':'E-mail schrijven','btn.send':'Verzenden','btn.openIg':'Instagram openen','btn.close':'Sluiten',
+  'menu.title':'Menukaart','menu.subtitle':'Belgische tapas met Nederlandse knipoog. Om te delen.','menu.note':'Allergenen aan de bar. Prijzen in euro.',
+  'tabs.tostadas':'Tostadas','tabs.bocadillos':'Broodjes','tabs.croques':'Croques','tabs.tapas':'AContrabarra tapas','tabs.croquetas':'Kroketten','tabs.ensaladas':'Salades','tabs.hamburguesas':'Burgers','tabs.crepesS':'Hartige crêpes','tabs.crepesD':'Zoete crêpes','tabs.postres':'Desserts',
+  'table.breakfast':'Ontbijt','table.sand':'Broodje','table.croque':'Croque','table.tapa':'Tapa / Schotel','table.croquette':'Kroket','table.salad':'Salade','table.burger':'Burger','table.crepeS':'Hartige crêpe','table.crepeD':'Zoete crêpe','table.tag':'Label',
+  'tag.breakfast':'ontbijt','tag.combo':'combo','tag.extra':'extra','tag.classic':'klassiek','tag.special':'speciaal','tag.hot':'warm','tag.cold':'koud','tag.stew':'stoof','tag.trad':'traditie','tag.veg':'veg','tag.withSides':'met bijgerecht + brood','tag.chicken':'kip','tag.cheese':'kaas','tag.addons':'extra’s','tag.sweet':'zoet','tag.full':'vol',
+  'photos.title':'Galerij','photos.c1':'Verse zoetigheden','photos.c2':'Tapas van de dag','photos.c3':'Gevel','photos.c4':'Voetbal op het terras','photos.c5':'Burger & friet',
+  'hours.title':'Openingstijden','hours.subtitle':'Donderdag gesloten. Overige dagen 07:00–23:00.','hours.status':'Status','hours.legend':'Kan afwijken op feestdagen. Doorlopende service.','hours.openNow':'Nu open','hours.closedNow':'Nu gesloten','hours.closed':'Gesloten',
+  'dow.sun':'zondag','dow.mon':'maandag','dow.tue':'dinsdag','dow.wed':'woensdag','dow.thu':'donderdag','dow.fri':'vrijdag','dow.sat':'zaterdag',
+  'loc.title':'We staan hier','loc.center':'Centrum','loc.taperia':'Tapasbar','loc.desc':'Tegenover Guardia Civil Benidorm. 5 min van TRAM en stadion Guillermo Amor.','loc.openMaps':'Openen in Google Maps','loc.drive':'Route auto','loc.walk':'Route te voet','loc.copy':'Adres kopiëren','loc.share':'Delen','loc.tip':'Tip: parkeren in nabije straten. Het liefst vóór 20:00.',
+  'mail.title':'Contact per e-mail','mail.subtitle':'Schrijf ons. Antwoord binnen enkele uren.','mail.cat.general':'Algemeen','mail.cat.events':'Evenementen','mail.cat.suppliers':'Leveranciers','mail.cat.jobs':'Vacatures','mail.cat.suggest':'Suggesties',
+  'mail.ph.name':'Naam','mail.ph.email':'Je e-mail','mail.ph.subject':'Onderwerp','mail.ph.message':'Bericht',
+  'mail.note':'Verzending via <b>Formspree</b>. Ontvanger: <b>acontrabarra@gmail.com</b>.',
+  'foot.brand':'Acontrabarra — Wijk-tapasbar',
+  /* Items */
+  'tostadas.1':'1. Koffie + Toast','tostadas.2':'2. Koffie + Toast + Vers sap','tostadas.3':'Extra’s: Serrano, Tonijn, Avocado…',
+  'boc.1':'Club (Kip of Lende)','boc.2':'Filet','boc.3':'Serranoham','boc.4':'Serranito','boc.5':'Omelet natuur','boc.6':'Tonijn','boc.7':'Varkenslende','boc.8':'Vega',
+  'croq.1':'Croque Monsieur','croq.2':'Croque Madame','croq.3':'Croque kip',
+  'tapas.1':'Bravas AContrabarra','tapas.2':'Inktvis Andalusisch','tapas.3':'Russische salade','tapas.4':'Stoof van de dag','tapas.5':'Kaasplank',
+  'croquetas.1':'Kroket Iberische ham (st)','croquetas.2':'Kipkroket (st)','croquetas.3':'Paddenstoel & truffel (st)','croquetas.4':'Assorti 6 st',
+  'salads.1':'Gemengd','salads.2':'Caesar','salads.3':'Geitenkaas',
+  'ham.1':'Burger met kaas','ham.2':'Complete burger','ham.3':'AContrabarra burger',
+  'crepesS.1':'Ham & kaas','crepesS.2':'Kip & champignon','crepesS.3':'Gegrilde groenten',
+  'crepesD.1':'Suiker & kaneel','crepesD.2':'Chocolade','crepesD.3':'Banaan & karamel',
+  'dessert.cheesecake':'Cheesecake (prijs per stuk)','dessert.brownie':'Brownie met ijs','dessert.icecream':'Ambachtelijk ijs',
+  /* WP Mark promo */
+  'wpmark.text':'Gemaakt door <a href="https://markestein.es" target="_blank" rel="noopener">WP Mark</a> — Professioneel webdesign en maatwerk-herprogrammering.',
+  'wpmark.cta':'Bezoek markestein.es'
+ }};
+
+/* Render horario */
+function renderHours(lang){
+  const table=$('#hoursTable');if(!table)return;table.innerHTML="";
+  const now=new Date();const wd=now.getDay();const minsNow=now.getHours()*60+now.getMinutes();let openNow=false;
+  schedule.forEach(s=>{let timeHTML,rowClass="hours-row";
+    if(s.closed){timeHTML='<span class="hours-closed">'+I18N[lang]['hours.closed']+'</span>';}
+    else{timeHTML=`<span class="hours-time">${s.open}—${s.close}</span>`;
+      if(s.d===wd){const[oh,om]=s.open.split(':').map(Number);const[ch,cm]=s.close.split(':').map(Number);const a=oh*60+om,b=ch*60+cm;openNow=minsNow>=a&&minsNow<=b;}
+    }
+    if(s.d===wd)rowClass+=' today';
+    table.insertAdjacentHTML("beforeend",`<div class="${rowClass}"><div class="hours-day">${I18N[lang]['dow.'+s.key]}</div><div>${timeHTML}</div></div>`);
+  });
+  const pill=$('#statusPill');pill.textContent=openNow?I18N[lang]['hours.openNow']:I18N[lang]['hours.closedNow'];
+  pill.classList.toggle('open',openNow);pill.classList.toggle('closed',!openNow);
+}
+
+/* Traducción */
+function applyLang(lang){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k=el.getAttribute('data-i18n');const v=I18N[lang][k];
+    if(typeof v==='string')el.textContent=v;
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el=>{
+    const k=el.getAttribute('data-i18n-html');const v=I18N[lang][k];
+    if(typeof v==='string')el.innerHTML=v;
+  });
+  document.querySelectorAll('[data-ph]').forEach(el=>{
+    const k=el.getAttribute('data-ph');const v=I18N[lang][k];
+    if(typeof v==='string')el.placeholder=v;
+  });
+  const tabsMap=['tabs.tostadas','tabs.bocadillos','tabs.croques','tabs.tapas','tabs.croquetas','tabs.ensaladas','tabs.hamburguesas','tabs.crepesS','tabs.crepesD','tabs.postres'];
+  document.querySelectorAll('#menuTabs .tab').forEach((b,i)=>{const k=tabsMap[i];if(I18N[lang][k])b.textContent=I18N[lang][k];});
+  renderHours(lang);
+  document.querySelectorAll('.lang .flag').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
+  localStorage.setItem('lang',lang);
+}
+document.querySelectorAll('.lang .flag').forEach(b=>b.addEventListener('click',()=>applyLang(b.dataset.lang)));
+const saved=localStorage.getItem('lang');applyLang(saved==='en'||saved==='nl'||saved==='es'?saved:'es');
+
+/* Email: asunto */
+const emailMenu=document.getElementById('emailMenu');const asunto=document.getElementById('asunto');
+emailMenu?.querySelectorAll('.badge').forEach(c=>{
+  c.addEventListener('click',()=>{
+    emailMenu.querySelectorAll('.badge').forEach(x=>x.classList.remove('active'));
+    c.classList.add('active');
+    asunto.value=c.dataset.subject||c.textContent.trim();
+  });
+});
+
+/* Lightbox */
+(function(){const gal=document.querySelector('#fotos .gallery');const lb=document.getElementById('fotos-lightbox');const img=lb?.querySelector('img'),btn=lb?.querySelector('button');if(!gal||!lb||!img||!btn)return;
+gal.addEventListener('click',e=>{const el=e.target.closest('.card img');if(!el)return;img.src=el.getAttribute('src');img.alt=el.alt;lb.classList.add('open');lb.setAttribute('aria-hidden','false');});
+function closeLB(){lb.classList.remove('open');lb.setAttribute('aria-hidden','true');img.removeAttribute('src');}
+lb.addEventListener('click',e=>{if(e.target===lb)closeLB();});btn.addEventListener('click',closeLB);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('open'))closeLB();});})();
+
+/* Ubicación exacta + rutas */
+const MAP_URL='https://maps.app.goo.gl/Q8EWcVkhz6csScxm6';
+const LAT=38.5412097, LNG=-0.1314815;
+
+document.getElementById('openMaps')?.setAttribute('href', MAP_URL);
+document.getElementById('routeDrive')?.setAttribute('href', `https://www.google.com/maps/dir/?api=1&destination=${LAT},${LNG}&travelmode=driving`);
+document.getElementById('routeWalk')?.setAttribute('href', `https://www.google.com/maps/dir/?api=1&destination=${LAT},${LNG}&travelmode=walking`);
+
+document.getElementById('copyAddr')?.addEventListener('click', async()=>{
+  try{ await navigator.clipboard.writeText(MAP_URL); }catch{}
+});
+document.getElementById('shareLoc')?.addEventListener('click', async()=>{
+  if(navigator.share){
+    try{ await navigator.share({title:'AContraBarra Centro',text:'Ubicación',url:MAP_URL}); }catch{}
+  }
+});
+</script>
+
+</body>
+</html>
